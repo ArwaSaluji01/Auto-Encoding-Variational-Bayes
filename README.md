@@ -263,18 +263,52 @@ This avoids fitting an additional KDE to the posterior samples and keeps the exp
 
 The model was trained for 20 epochs.
 
-| Metric                            |   Result |
-| --------------------------------- | -------: |
-| Training Negative ELBO — Epoch 1  |   166.42 |
-| Training Negative ELBO — Epoch 20 |   115.93 |
-| Test Negative ELBO                |   114.74 |
-| Mean KL divergence                |    26.14 |
-| Mean reconstruction term          |   -88.61 |
-| Reconstruction MSE                | 0.115173 |
+| Metric | Result |
+|---|---:|
+| Training Negative ELBO — Epoch 1 | 159.72 |
+| Training Negative ELBO — Epoch 20 | 102.25 |
+| Test Negative ELBO | 100.93 |
+| Mean KL divergence | 29.09 |
+| Mean reconstruction log likelihood | -71.82 |
+| Reconstruction MSE | 0.028575 |
 
-The negative ELBO decreased consistently during training.
+The negative ELBO decreased consistently throughout training.
 
-The reconstruction objective is based on the Bernoulli log likelihood; MSE is reported only as an auxiliary diagnostic metric.
+The reconstruction objective is based on the Bernoulli log likelihood. MSE is reported as an auxiliary reconstruction metric.
+
+
+## Visual Results
+
+### 1. Training Progress
+
+The training negative ELBO decreases consistently over 20 epochs, showing that the model learns to optimize its variational objective.
+
+![AEVB Training Progress](assets/training_loss.webp)
+
+### 2. Image Reconstruction
+
+The model reconstructs handwritten digits from their learned latent representations.
+
+![MNIST Reconstructions](assets/reconstructions.webp)
+
+### 3. 2D Latent Representation
+
+The 2D latent space reveals the distribution of handwritten digit classes in the learned representation.
+
+![MNIST Latent Space](assets/latent_space.png)
+
+### 4. Latent Manifold
+
+Traversing the two-dimensional latent space produces gradual transitions between generated handwritten digits.
+
+![2D Latent Manifold](assets/latent_manifold.webp)
+
+### 5. Generative Sampling
+
+The model generates new digit-like images by sampling latent vectors from a standard normal distribution.
+
+![Generated MNIST Samples](assets/generated_samples.webp)
+
 
 ### 2D Latent Representation
 
@@ -313,17 +347,11 @@ The decoder produces digit-like samples without requiring an input image.
 
 ### Marginal Likelihood Experiment
 
-The final miniature experiment uses a 3-dimensional latent model.
+The final miniature experiment uses a separate low-dimensional model with three latent variables.
 
-| Metric                      |          Result |
-| --------------------------- | --------------: |
-| Number of evaluation images |              20 |
-| Mean ELBO                   | `[PLACEHOLDER]` |
-| Mean estimated log p(x)     | `[PLACEHOLDER]` |
-| Mean estimated gap          | `[PLACEHOLDER]` |
-| Median estimated gap        | `[PLACEHOLDER]` |
-| Minimum estimated gap       | `[PLACEHOLDER]` |
-| Maximum estimated gap       | `[PLACEHOLDER]` |
+The experiment explores posterior sampling using HMC and marginal likelihood estimation using Monte Carlo importance sampling.
+
+The implementation is exploratory. Numerical marginal-likelihood results are not reported because the final estimates have not yet been validated.
 
 ---
 
