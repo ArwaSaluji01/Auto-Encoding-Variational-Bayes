@@ -283,13 +283,13 @@ The reconstruction objective is based on the Bernoulli log likelihood. MSE is re
 
 The training negative ELBO decreases consistently over 20 epochs, showing that the model learns to optimize its variational objective.
 
-![AEVB Training Progress](assets/training_loss.webp)
+![AEVB Training Progress](assets/training_loss.png)
 
 ### 2. Image Reconstruction
 
 The model reconstructs handwritten digits from their learned latent representations.
 
-![MNIST Reconstructions](assets/reconstructions.webp)
+![MNIST Reconstructions](assets/reconstructions.png)
 
 ### 3. 2D Latent Representation
 
@@ -301,13 +301,13 @@ The 2D latent space reveals the distribution of handwritten digit classes in the
 
 Traversing the two-dimensional latent space produces gradual transitions between generated handwritten digits.
 
-![2D Latent Manifold](assets/latent_manifold.webp)
+![2D Latent Manifold](assets/latent_manifold.png)
 
 ### 5. Generative Sampling
 
 The model generates new digit-like images by sampling latent vectors from a standard normal distribution.
 
-![Generated MNIST Samples](assets/generated_samples.webp)
+![Generated MNIST Samples](assets/generated_samples.png)
 
 
 ### 2D Latent Representation
