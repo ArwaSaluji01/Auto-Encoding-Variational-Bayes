@@ -34,32 +34,35 @@ The MNIST inputs are binarized to match the Bernoulli observation model.
 
 ## Key Results
 
-The 20-dimensional model was trained for 20 epochs.
+The 20-dimensional model was trained for 20 epochs using a batch size of 100.
 
 ```text
 Training negative ELBO:
-166.42 → 115.93
+159.72 → 102.25
 
 Test negative ELBO:
-114.74
+100.93
 
 Mean KL divergence:
-26.14
+29.09
 
-Reconstruction term:
--88.61
+Mean reconstruction log likelihood:
+-71.82
 
 Reconstruction MSE:
-0.115173
+0.028575
 ```
 
-The trained model produces recognizable MNIST reconstructions and can generate new digit-like samples by sampling latent vectors from the standard normal prior.
+The training negative ELBO decreased consistently across all 20 epochs, indicating successful optimization.
 
-A separate 2D model was trained to visualize the latent representation. The resulting embedding demonstrates continuous latent structure with overlapping digit classes.
+The trained model produces recognizable MNIST reconstructions and generates new digit-like samples by sampling latent vectors from the standard normal prior.
 
-Additional experiments include a latent-dimension sweep and a lightweight wake-sleep comparison.
+A separate 2D model was trained to visualize the latent representation. The resulting embedding shows continuous latent structure, although digit classes overlap.
 
-A separate low-dimensional model is used to investigate marginal likelihood estimation. The experiment uses HMC for posterior-sampling analysis and Monte Carlo importance sampling using samples from the learned variational posterior.
+Additional experiments include latent-dimension analysis and a lightweight wake-sleep comparison.
+
+A separate low-dimensional model explores marginal likelihood estimation using HMC-based posterior analysis and Monte Carlo importance sampling. This experiment remains exploratory, and no final numerical marginal-likelihood results are reported.
+
 
 Final marginal-likelihood results:
 
